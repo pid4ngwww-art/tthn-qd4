@@ -2,7 +2,8 @@
 
 ![Banner](https://files.catbox.moe/tzx1b6.jpg)
 
-Web & PWA đọc Manga Seinen / Psychological Vietsub với giao diện tối giản, không quảng cáo và trải nghiệm đọc mượt mà trên cả điện thoại lẫn máy tính.
+Nền tảng Web & PWA đọc Manga comics Seinen / Psychological Vietsub.
+Được chế tác hoàn toàn bởi một nhà phát triển độc lập, loại bỏ mọi sự phiền nhiễu từ quảng cáo. Giao diện tối giản tuyệt đối cùng khả năng tối ưu đa nền tảng mang lại cảm giác lật trang mượt mà trên cả điện thoại lẫn máy tính.
 
 🔗 **Truy cập trang web:** https://pid4ngwww-art.github.io/tthn-qd4/
 
