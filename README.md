@@ -14,6 +14,5 @@ Nền tảng Web & PWA đọc Manga comics Seinen / Psychological Vietsub.
 * Kho truyện chọn lọc, cập nhật liên tục.
 
 ## Cách cài đặt lên màn hình chính (PWA)
-* **Android (Chrome):** Mở web -> Bấm biểu tượng **⋮** -> Chọn **Cài đặt ứng dụng** (hoặc **Thêm vào màn hình chính**).
+* **Android (Chrome):** Mở web -> Bấm biểu tượng **⋮** -> Chọn **Cài đặt và tạo lối tắt** và ấn vào **cài đặt**
 * **iOS (Safari):** Mở web -> Bấm biểu tượng **Chia sẻ** -> Chọn **Thêm vào MH chính**.
-* 
