@@ -3,6 +3,7 @@ window.DU_LIEU_ANH_CHAP[1] = [
   "https://i.postimg.cc/9MGDpkxs/bia999.png",
   "https://files.catbox.moe/wdubh9.jpg",
   "https://files.catbox.moe/inky8o.jpg",
+  "https://files.catbox.moe/awe86s.jpg",
 "https://files.catbox.moe/m11lm2.jpg",
   "https://files.catbox.moe/hlsn13.jpg",
 "https://files.catbox.moe/p5dc3k.jpg",
