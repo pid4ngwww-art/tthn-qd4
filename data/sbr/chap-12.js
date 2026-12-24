@@ -1,8 +1,10 @@
 window.DU_LIEU_ANH_CHAP = window.DU_LIEU_ANH_CHAP || {};
 window.DU_LIEU_ANH_CHAP[12] = [
   "https://i.postimg.cc/9MGDpkxs/bia999.png",
+  "https://files.catbox.moe/dk8py1.jpg",
   "https://files.catbox.moe/i0um0p.jpg",
-  "https://files.catbox.moe/by9exy.jpg",
+  "https://files.catbox.moe/vbs63k.jpg",
+  "https://files.catbox.moe/kgsnst.jpg",
   "https://files.catbox.moe/7lw203.jpg",
   "https://files.catbox.moe/2vdme6.jpg",
   "https://files.catbox.moe/tttmhn.jpg",
