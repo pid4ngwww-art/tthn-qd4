@@ -72,43 +72,65 @@
   </div>
 </body>
 <script>
-function batTatMenuPhai(forceState) {
-  const menu = document.getElementById('menu-tha-phai');
-  const nut = document.getElementById('nut-menu-phai');
-  if (!menu || !nut) return;
+(() => {
+  const LINK_TTTH_4ZU = 'https://w4ytooshy.github.io/ttth-4zu/';
 
-  const mo = typeof forceState === 'boolean' ? forceState : !menu.classList.contains('mo');
-  menu.classList.toggle('mo', mo);
-  nut.setAttribute('aria-expanded', String(mo));
-}
+  const style = document.createElement('style');
+  style.textContent = `
+    header { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding-right: 48px; }
+    .nut-menu-phai { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 6px; border: 1px solid #ff4757; background: #2a2a2a; color: #ff4757; font-size: 18px; cursor: pointer; }
+    .menu-tha-phai { display: none; position: absolute; top: calc(100% + 6px); right: 10px; width: 230px; background: #1f1f1f; border: 1px solid #ff4757; border-radius: 8px; padding: 8px; box-shadow: 0 12px 28px rgba(0,0,0,0.6); z-index: 200; }
+    .menu-tha-phai.mo { display: flex; flex-direction: column; gap: 6px; }
+    .menu-tieu-de { font-size: 12px; color: #b2bec3; padding: 4px 8px 6px; border-bottom: 1px solid #333; font-weight: normal; }
+    .menu-tha-phai a { color: #fff; text-decoration: none; font-size: 14px; font-weight: normal; padding: 9px 10px; border-radius: 6px; background: #2a2a2a; }
+    .menu-tha-phai a:hover { color: #ff4757; }
+  `;
+  document.head.appendChild(style);
 
-document.addEventListener('click', (e) => {
-  const menu = document.getElementById('menu-tha-phai');
-  const nut = document.getElementById('nut-menu-phai');
-  if (!menu || !nut) return;
+  const header = document.querySelector('header');
+  if (header && !document.getElementById('nut-menu-phai')) {
+    const nut = document.createElement('button');
+    nut.id = 'nut-menu-phai';
+    nut.className = 'nut-menu-phai';
+    nut.type = 'button';
+    nut.setAttribute('aria-label', 'Mở menu');
+    nut.setAttribute('aria-expanded', 'false');
+    nut.textContent = '☰';
 
-  if (!menu.contains(e.target) && !nut.contains(e.target)) {
-    batTatMenuPhai(false);
+    const menu = document.createElement('div');
+    menu.id = 'menu-tha-phai';
+    menu.className = 'menu-tha-phai';
+    menu.setAttribute('role', 'menu');
+    menu.innerHTML = `
+      <div class="menu-tieu-de">Thông tin &amp; Liên kết</div>
+      <a id="link-ttth-4zu" href="${LINK_TTTH_4ZU}" role="menuitem">TTTH - 4ZU</a>
+    `;
+
+    header.append(nut, menu);
+
+    const batTatMenuPhai = (forceState) => {
+      const mo = typeof forceState === 'boolean' ? forceState : !menu.classList.contains('mo');
+      menu.classList.toggle('mo', mo);
+      nut.setAttribute('aria-expanded', String(mo));
+    };
+
+    nut.addEventListener('click', (e) => {
+      e.stopPropagation();
+      batTatMenuPhai();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!menu.contains(e.target) && !nut.contains(e.target)) batTatMenuPhai(false);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') batTatMenuPhai(false);
+    });
   }
-});
 
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    batTatMenuPhai(false);
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js');
   }
-});
-
-const LINK_TTTH_4ZU = 'https://w4ytooshy.github.io/ttth-4zu/';
-const linkChibi = document.getElementById('link-ttth-4zu');
-if (linkChibi) linkChibi.href = LINK_TTTH_4ZU;
-
-document.querySelectorAll('#menu-tha-phai a').forEach((link) => {
-  link.addEventListener('click', () => batTatMenuPhai(false));
-});
-
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js');
-}
+})();
 </script>
-
 </html>
