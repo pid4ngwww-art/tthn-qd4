@@ -1,7 +1,7 @@
 {
   "id": "./index.html",
-  "name": "TTHN-QD4",
-  "short_name": "TTHN",
+  "name": "Monolith",
+  "short_name": "Monolith",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#121212",
