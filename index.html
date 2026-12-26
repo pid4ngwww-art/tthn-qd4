@@ -72,8 +72,43 @@
   </div>
 </body>
 <script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js');
+function batTatMenuPhai(forceState) {
+  const menu = document.getElementById('menu-tha-phai');
+  const nut = document.getElementById('nut-menu-phai');
+  if (!menu || !nut) return;
+
+  const mo = typeof forceState === 'boolean' ? forceState : !menu.classList.contains('mo');
+  menu.classList.toggle('mo', mo);
+  nut.setAttribute('aria-expanded', String(mo));
+}
+
+document.addEventListener('click', (e) => {
+  const menu = document.getElementById('menu-tha-phai');
+  const nut = document.getElementById('nut-menu-phai');
+  if (!menu || !nut) return;
+
+  if (!menu.contains(e.target) && !nut.contains(e.target)) {
+    batTatMenuPhai(false);
   }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    batTatMenuPhai(false);
+  }
+});
+
+const LINK_TTTH_4ZU = 'https://w4ytooshy.github.io/ttth-4zu/';
+const linkChibi = document.getElementById('link-ttth-4zu');
+if (linkChibi) linkChibi.href = LINK_TTTH_4ZU;
+
+document.querySelectorAll('#menu-tha-phai a').forEach((link) => {
+  link.addEventListener('click', () => batTatMenuPhai(false));
+});
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js');
+}
 </script>
+
 </html>
