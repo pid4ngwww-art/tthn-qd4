@@ -2,13 +2,12 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-      <link rel="icon" type="image/png" href="https://files.catbox.moe/wmci6b.jpg">
+    <link rel="icon" type="image/png" href="https://files.catbox.moe/wmci6b.jpg">
     <link rel="manifest" href="manifest.json">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TTHN QD4 - Đọc Truyện Hay Vietsub</title>
-<meta name="description" content="TTHN QD4 - Đọc truyện hay, truyện tranh Seinen và tâm lý Vietsub dịch tâm huyết bởi QD4.">
+    <meta name="description" content="TTHN QD4 - Đọc truyện hay, truyện tranh Seinen và tâm lý Vietsub dịch tâm huyết bởi QD4.">
     <meta name="google-site-verification" content="MRRJTyx7lA15l_SKLgIFtQtXSoyzfyyEBwFMaOuz8oQ" />
-    
 
     <style>
         body { font-family: Arial, sans-serif; background-color: #121212; color: #ffffff; margin: 0; padding: 0; }
@@ -16,10 +15,18 @@
         .container { padding: 15px; max-width: 600px; margin: 0 auto; }
         .nut-bam { display: inline-block; color: #ff4757; text-decoration: none; font-size: 15px; margin-bottom: 15px; cursor: pointer; font-weight: bold; }
         h2 { font-size: 18px; border-left: 4px solid #ff4757; padding-left: 8px; }
+        .o-tim-kiem-wrap { position: relative; margin: 12px 0 14px; }
+        .o-tim-kiem { width: 100%; padding: 11px 38px 11px 14px; border-radius: 8px; border: 1px solid #333; background-color: #1f1f1f; color: #ffffff; font-size: 14px; box-sizing: border-box; outline: none; }
+        .o-tim-kiem:focus { border-color: #ff4757; }
+        .nut-xoa-tim { display: none; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #b2bec3; font-size: 16px; cursor: pointer; padding: 2px 6px; }
+        .nut-xoa-tim.hien { display: block; }
         .grid-truyen { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-top: 15px; }
         .item-truyen { background-color: #1f1f1f; border-radius: 8px; overflow: hidden; border: 1px solid #333; cursor: pointer; }
-        .item-truyen img { width: 100%; height: 200px; object-fit: cover; }
-        .item-truyen .ten-truyen { padding: 8px; font-size: 14px; font-weight: bold; text-align: center; }
+        .item-truyen img { width: 100%; height: 200px; object-fit: cover; display: block; }
+        .item-truyen .ten-truyen { padding: 9px 8px; text-align: center; display: flex; flex-direction: column; gap: 3px; }
+        .tac-gia-truyen { font-size: 12px; color: #b2bec3; font-weight: normal; line-height: 1.25; }
+        .tieu-de-truyen { font-size: 14px; color: #ffffff; font-weight: bold; line-height: 1.3; }
+        .khong-co-ket-qua { grid-column: 1 / -1; text-align: center; color: #b2bec3; background-color: #1f1f1f; border: 1px dashed #333; border-radius: 8px; padding: 20px 12px; font-size: 14px; }
         .thong-tin-truyen { display: flex; gap: 15px; margin-bottom: 25px; background-color: #1f1f1f; padding: 15px; border-radius: 8px; }
         .thong-tin-truyen img { width: 100px; height: 140px; object-fit: cover; border-radius: 4px; }
         .chi-tiet h3 { margin: 0 0 8px 0; color: #ff4757; }
@@ -40,108 +47,169 @@
         <!-- MÀN HÌNH 1: TRANG CHỦ -->
         <div id="man-hinh-trang-chu">
             <h2>TRUYỆN MỚI CẬP NHẬT</h2>
-            <div class="grid-truyen">
+
+            <div class="o-tim-kiem-wrap">
+                <input id="o-tim-kiem" class="o-tim-kiem" type="search" placeholder="Tìm tên truyện hoặc tác giả..." autocomplete="off">
+                <button id="nut-xoa-tim" class="nut-xoa-tim" type="button" aria-label="Xóa tìm kiếm">✕</button>
+            </div>
+
+            <div class="grid-truyen" id="grid-truyen">
                 <!-- Bộ 1: usogui -->
-<a href="usogui.html" class="item-truyen" style="text-decoration: none; color: inherit; display: block;">
-    <img src="https://files.catbox.moe/pudq7d.jpg" alt="Bìa Usogui">
-    <div class="ten-truyen">Usogui-Toshio Sako</div>
-</a>
-        
-                <!-- Bộ 2: jojosbr -->
-<a href="sbr.html" class="item-truyen" style="text-decoration: none; color: inherit; display: block;">
-    <img src="https://files.catbox.moe/aorfjg.jpg" alt="Bìa JoJosbr">
-    <div class="ten-truyen">JoJosbr-Araki Hirohiko</div>
-</a>
-                
-                <!-- Bộ 3: The Climber -->
-                <div class="item-truyen" onclick="moTrangChonChap('truyen3')">
-                    <img src="https://i.postimg.cc/7PSpQnpD/climber.png" alt="Bìa">
-                    <div class="ten-truyen">(The Climber-Shin ichi Sakamoto)</div>
-                </div>
-                <!-- Bộ 4: Just Listen to the Song -->
-                <div class="item-truyen" onclick="moTrangChonChap('truyen4')">
-                    <img src="https://i.postimg.cc/kXnVw6zy/Just-Listen-to-the-Song.png" alt="Bìa">
-                    <div class="ten-truyen">(Just Listen to the Song-Gồm hai tác giả)</div>
-                </div>
-                <!-- Bộ 5: Vagabond -->
-              <div class="item-truyen" onclick="moTrangChonChap('truyen5')">
-                   <img src="https://i.postimg.cc/Jn3XDt8g/Vagabond-musashi.jpg" alt="Bìa">
-                   <div class="ten-truyen">(Vagabond-Takehiko Inoue)</div>
+                <a href="usogui.html" class="item-truyen" data-search="Usogui Toshio Sako" style="text-decoration: none; color: inherit; display: block;">
+                    <img src="https://files.catbox.moe/pudq7d.jpg" alt="Bìa Usogui">
+                    <div class="ten-truyen">
+                        <span class="tac-gia-truyen">Toshio Sako</span>
+                        <span class="tieu-de-truyen">Usogui</span>
                     </div>
+                </a>
+
+                <!-- Bộ 2: jojosbr -->
+                <a href="sbr.html" class="item-truyen" data-search="JoJosbr Araki Hirohiko" style="text-decoration: none; color: inherit; display: block;">
+                    <img src="https://files.catbox.moe/aorfjg.jpg" alt="Bìa JoJosbr">
+                    <div class="ten-truyen">
+                        <span class="tac-gia-truyen">Araki Hirohiko</span>
+                        <span class="tieu-de-truyen">JoJosbr</span>
+                    </div>
+                </a>
+
+                <!-- Bộ 3: The Climber -->
+                <div class="item-truyen" data-search="The Climber Shin ichi Sakamoto" onclick="moTrangChonChap('truyen3')">
+                    <img src="https://i.postimg.cc/7PSpQnpD/climber.png" alt="Bìa">
+                    <div class="ten-truyen">
+                        <span class="tac-gia-truyen">Shin ichi Sakamoto</span>
+                        <span class="tieu-de-truyen">The Climber</span>
+                    </div>
+                </div>
+
+                <!-- Bộ 4: Bài hát bình thường thôi mà -->
+                <div class="item-truyen" data-search="Just Listen to the Song Tatsuki Fujimoto Oto Toda" onclick="moTrangChonChap('truyen4')">
+                    <img src="https://i.postimg.cc/kXnVw6zy/Just-Listen-to-the-Song.png" alt="Bìa Just Listen to the Song - Bài hát bình thường">
+                    <div class="ten-truyen">
+                        <span class="tac-gia-truyen">Tatsuki Fujimoto &amp; Oto Toda</span>
+                        <span class="tieu-de-truyen">Just Listen to the Song</span>
+                    </div>
+                </div>
+
+                <!-- Bộ 5: Vagabond -->
+                <div class="item-truyen" data-search="Vagabond Takehiko Inoue" onclick="moTrangChonChap('truyen5')">
+                    <img src="https://i.postimg.cc/Jn3XDt8g/Vagabond-musashi.jpg" alt="Bìa">
+                    <div class="ten-truyen">
+                        <span class="tac-gia-truyen">Takehiko Inoue</span>
+                        <span class="tieu-de-truyen">Vagabond</span>
+                    </div>
+                </div>
+
+                <div id="khong-co-ket-qua" class="khong-co-ket-qua" style="display: none;">
+                    Không tìm thấy bộ truyện hoặc tác giả phù hợp.
+                </div>
+            </div>
+        </div>
     </div>
-  </div>
+
+    <script>
+    (() => {
+      const oTim = document.getElementById('o-tim-kiem');
+      const nutXoa = document.getElementById('nut-xoa-tim');
+      const dsThe = Array.from(document.querySelectorAll('#grid-truyen .item-truyen'));
+      const thongBaoTrong = document.getElementById('khong-co-ket-qua');
+
+      const chuanHoa = (str = '') =>
+        str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().trim();
+
+      const locDanhSach = () => {
+        const tuKhoa = chuanHoa(oTim.value);
+        nutXoa.classList.toggle('hien', tuKhoa.length > 0);
+        let soLuongHien = 0;
+
+        dsThe.forEach((the) => {
+          const duLieu = chuanHoa(the.dataset.search || the.textContent);
+          const khop = !tuKhoa || duLieu.includes(tuKhoa);
+          the.style.display = khop ? 'block' : 'none';
+          if (khop) soLuongHien++;
+        });
+
+        thongBaoTrong.style.display = soLuongHien === 0 ? 'block' : 'none';
+      };
+
+      oTim.addEventListener('input', locDanhSach);
+      nutXoa.addEventListener('click', () => {
+        oTim.value = '';
+        locDanhSach();
+        oTim.focus();
+      });
+    })();
+
+    (() => {
+      const LINK_TTTH_4ZU = 'https://w4ytooshy.github.io/ttth-4zu/';
+      const ICON_TTTH_4ZU = 'https://files.catbox.moe/esf2qt.jpg';
+
+      const style = document.createElement('style');
+      style.textContent = `
+        header { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding-right: 48px; }
+        .nut-menu-phai { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 6px; border: 1px solid #ff4757; background: #2a2a2a; color: #ff4757; font-size: 18px; cursor: pointer; }
+        .menu-tha-phai { display: none; position: absolute; top: calc(100% + 6px); right: 10px; width: 248px; background: #1f1f1f; border: 1px solid #ff4757; border-radius: 8px; padding: 8px; box-shadow: 0 12px 28px rgba(0,0,0,0.6); z-index: 200; }
+        .menu-tha-phai.mo { display: flex; flex-direction: column; gap: 6px; }
+        .menu-tieu-de { font-size: 12px; color: #b2bec3; padding: 4px 8px 6px; border-bottom: 1px solid #333; font-weight: normal; }
+        .menu-tha-phai a.muc-lien-ket { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: normal; padding: 9px 10px; border-radius: 6px; background: #2a2a2a; text-align: left; }
+        .menu-tha-phai a.muc-lien-ket:hover { color: #ff4757; background: #333; }
+        .muc-icon { width: 34px; height: 34px; border-radius: 6px; object-fit: cover; flex-shrink: 0; border: 1px solid #444; }
+        .muc-chu { display: flex; flex-direction: column; line-height: 1.25; }
+        .muc-ten { font-size: 14px; font-weight: bold; }
+        .muc-phu { font-size: 11px; color: #b2bec3; font-weight: normal; margin-top: 2px; }
+      `;
+      document.head.appendChild(style);
+
+      const header = document.querySelector('header');
+      if (header && !document.getElementById('nut-menu-phai')) {
+        const nut = document.createElement('button');
+        nut.id = 'nut-menu-phai';
+        nut.className = 'nut-menu-phai';
+        nut.type = 'button';
+        nut.setAttribute('aria-label', 'Mở menu');
+        nut.setAttribute('aria-expanded', 'false');
+        nut.textContent = '☰';
+
+        const menu = document.createElement('div');
+        menu.id = 'menu-tha-phai';
+        menu.className = 'menu-tha-phai';
+        menu.setAttribute('role', 'menu');
+        menu.innerHTML = `
+          <div class="menu-tieu-de">Thông tin &amp; Liên kết</div>
+          <a id="link-ttth-4zu" class="muc-lien-ket" href="${LINK_TTTH_4ZU}" role="menuitem">
+            <img class="muc-icon" src="${ICON_TTTH_4ZU}" alt="Biểu tượng TTTH-4ZU">
+            <span class="muc-chu">
+              <span class="muc-ten">TTTH-4ZU</span>
+              <span class="muc-phu">truyện tranh tổng hợp</span>
+            </span>
+          </a>
+        `;
+
+        header.append(nut, menu);
+
+        const batTatMenuPhai = (forceState) => {
+          const mo = typeof forceState === 'boolean' ? forceState : !menu.classList.contains('mo');
+          menu.classList.toggle('mo', mo);
+          nut.setAttribute('aria-expanded', String(mo));
+        };
+
+        nut.addEventListener('click', (e) => {
+          e.stopPropagation();
+          batTatMenuPhai();
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!menu.contains(e.target) && !nut.contains(e.target)) batTatMenuPhai(false);
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') batTatMenuPhai(false);
+        });
+      }
+
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js');
+      }
+    })();
+    </script>
 </body>
-<script>
-(() => {
-  const LINK_TTTH_4ZU = 'https://w4ytooshy.github.io/ttth-4zu/';
-  const ICON_TTTH_4ZU = 'https://files.catbox.moe/esf2qt.jpg';
-
-  const style = document.createElement('style');
-  style.textContent = `
-    header { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding-right: 48px; }
-    .nut-menu-phai { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 6px; border: 1px solid #ff4757; background: #2a2a2a; color: #ff4757; font-size: 18px; cursor: pointer; }
-    .menu-tha-phai { display: none; position: absolute; top: calc(100% + 6px); right: 10px; width: 248px; background: #1f1f1f; border: 1px solid #ff4757; border-radius: 8px; padding: 8px; box-shadow: 0 12px 28px rgba(0,0,0,0.6); z-index: 200; }
-    .menu-tha-phai.mo { display: flex; flex-direction: column; gap: 6px; }
-    .menu-tieu-de { font-size: 12px; color: #b2bec3; padding: 4px 8px 6px; border-bottom: 1px solid #333; font-weight: normal; }
-    .menu-tha-phai a.muc-lien-ket { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: normal; padding: 9px 10px; border-radius: 6px; background: #2a2a2a; text-align: left; }
-    .menu-tha-phai a.muc-lien-ket:hover { color: #ff4757; background: #333; }
-    .muc-icon { width: 34px; height: 34px; border-radius: 6px; object-fit: cover; flex-shrink: 0; border: 1px solid #444; }
-    .muc-chu { display: flex; flex-direction: column; line-height: 1.25; }
-    .muc-ten { font-size: 14px; font-weight: bold; }
-    .muc-phu { font-size: 11px; color: #b2bec3; font-weight: normal; margin-top: 2px; }
-  `;
-  document.head.appendChild(style);
-
-  const header = document.querySelector('header');
-  if (header && !document.getElementById('nut-menu-phai')) {
-    const nut = document.createElement('button');
-    nut.id = 'nut-menu-phai';
-    nut.className = 'nut-menu-phai';
-    nut.type = 'button';
-    nut.setAttribute('aria-label', 'Mở menu');
-    nut.setAttribute('aria-expanded', 'false');
-    nut.textContent = '☰';
-
-    const menu = document.createElement('div');
-    menu.id = 'menu-tha-phai';
-    menu.className = 'menu-tha-phai';
-    menu.setAttribute('role', 'menu');
-    menu.innerHTML = `
-      <div class="menu-tieu-de">Thông tin &amp; Liên kết</div>
-      <a id="link-ttth-4zu" class="muc-lien-ket" href="${LINK_TTTH_4ZU}" role="menuitem">
-        <img class="muc-icon" src="${ICON_TTTH_4ZU}" alt="Biểu tượng TTTH-4ZU">
-        <span class="muc-chu">
-          <span class="muc-ten">TTTH-4ZU</span>
-          <span class="muc-phu">truyện tranh tổng hợp</span>
-        </span>
-      </a>
-    `;
-
-    header.append(nut, menu);
-
-    const batTatMenuPhai = (forceState) => {
-      const mo = typeof forceState === 'boolean' ? forceState : !menu.classList.contains('mo');
-      menu.classList.toggle('mo', mo);
-      nut.setAttribute('aria-expanded', String(mo));
-    };
-
-    nut.addEventListener('click', (e) => {
-      e.stopPropagation();
-      batTatMenuPhai();
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!menu.contains(e.target) && !nut.contains(e.target)) batTatMenuPhai(false);
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') batTatMenuPhai(false);
-    });
-  }
-
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js');
-  }
-})();
-</script>
 </html>
