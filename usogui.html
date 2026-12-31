@@ -29,92 +29,20 @@
     .dieu-huong { display: flex; justify-content: space-between; gap: 8px; margin: 20px 0; }
     .nut { background-color: #ff4757; color: white; padding: 10px 14px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
     .nut:disabled { background-color: #444; color: #888; cursor: not-allowed; }
-        /* Làm mượt ảnh & giữ khung chống nhảy trang */
-    .trang-truyen-wrap {
-      width: 100%;
-      min-height: 65vh;
-      background: linear-gradient(110deg, #1b1b1b 30%, #262626 50%, #1b1b1b 70%);
-      background-size: 200% 100%;
-      animation: hieu-ung-cho 1.4s infinite linear;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 5px;
-      border-radius: 4px;
-    }
-
-    .trang-truyen-wrap.da-tai {
-      min-height: unset;
-      background: none;
-      animation: none;
-    }
-
-    .trang-truyen-wrap img {
-      width: 100%;
-      display: block;
-      border-radius: 4px;
-      opacity: 0;
-      transition: opacity 0.35s ease;
-    }
-
-    .trang-truyen-wrap img.hien-thi {
-      opacity: 1;
-    }
-
-    .nut-thu-lai {
-      margin: 25px 0;
-      padding: 10px 16px;
-      background: #2a2a2a;
-      color: #fff;
-      border: 1px solid #ff4757;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    @keyframes hieu-ung-cho {
-      to { background-position-x: -200%; }
-    }
-        .dieu-huong-sticky {
-      position: sticky;
-      top: 0;
-      z-index: 99;
-      background: rgba(18, 18, 18, 0.92);
-      backdrop-filter: blur(6px);
-      padding: 8px 0;
-      transition: transform 0.25s ease;
-    }
-    .dieu-huong-sticky.an-di {
-      transform: translateY(-100%);
-    }
-.phan-tap {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin: 14px 0 4px;
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: bold;
-  line-height: 1.35;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  text-align: center;
-  white-space: nowrap;
-}
-
-.phan-tap::before,
-.phan-tap::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.35);
-}
-
-  </style>
+    .trang-truyen-wrap { width: 100%; min-height: 65vh; background: linear-gradient(110deg, #1b1b1b 30%, #262626 50%, #1b1b1b 70%); background-size: 200% 100%; animation: hieu-ung-cho 1.4s infinite linear; display: flex; flex-direction: row; align-items: center; justify-content: center; margin-bottom: 5px; border-radius: 4px; }
+    .trang-truyen-wrap.da-tai { min-height: unset; background: none; animation: none; }
+    .trang-truyen-wrap img { width: 100%; display: block; border-radius: 4px; opacity: 0; transition: opacity 0.35s ease; }
+    .trang-truyen-wrap img.hien-thi { opacity: 1; }
+    .nut-thu-lai { margin: 25px 0; padding: 10px 16px; background: #2a2a2a; color: #fff; border: 1px solid #ff4757; border-radius: 6px; cursor: pointer; }
+    @keyframes hieu-ung-cho { to { background-position-x: -200%; } }
+    .dieu-huong-sticky { position: sticky; top: 0; z-index: 99; background: rgba(18, 18, 18, 0.92); backdrop-filter: blur(6px); padding: 8px 0; transition: transform 0.25s ease; }
+    .dieu-huong-sticky.an-di { transform: translateY(-100%); }
+    .phan-tap { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 14px 0 4px; color: #ffffff; font-size: 12px; font-weight: bold; line-height: 1.35; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; white-space: nowrap; }
+    .phan-tap::before, .phan-tap::after { content: ""; flex: 1; height: 1px; background: rgba(255, 255, 255, 0.35); }
+</style>
 </head>
 <body>
-  <header><a href="index.html">← TTHN - QD4</a></header>
+<header><a href="index.html">← TTHN - QD4</a></header>
 
   <div class="container">
     <!-- PHẦN 1: THÔNG TIN & DANH SÁCH CHAP -->
