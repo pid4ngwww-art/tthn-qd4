@@ -18,8 +18,9 @@
     .tom-tat-bo { font-size: 12px; color: #b2bec3; margin-top: 8px; border-top: 1px dashed #444; padding-top: 6px; }
     h2 { font-size: 16px; border-left: 4px solid #ff4757; padding-left: 8px; }
     .danh-sach-chap { display: flex; flex-direction: column; gap: 10px; }
-    .item-chap { background-color: #1f1f1f; padding: 14px 15px; border-radius: 6px; color: #fff; font-weight: bold; cursor: pointer; border: 1px solid #333; text-align: left; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+    .item-chap { background-color: #1f1f1f; padding: 14px 16px; border-radius: 6px; color: #fff; font-weight: bold; cursor: pointer; border: 1px solid #333; font-size: 15px; display: flex; justify-content: center; align-items: center; text-align: center; width: 100%; box-sizing: border-box; }
     .item-chap:hover { background-color: #2a2a2a; }
+    .ten-chap { display: block; width: 100%; text-align: center; line-height: 1.4; overflow-wrap: anywhere; }
     .khung-doc { display: none; text-align: center; margin-top: 15px; }
     .khung-doc img { width: 100%; display: block; margin-bottom: 8px; border-radius: 4px; }
     .tom-tat-chap { font-size: 14px; color: #ccc; background: #1f1f1f; padding: 12px; margin-bottom: 15px; border-radius: 6px; font-style: italic; text-align: justify; line-height: 1.6; border-left: 3px solid #ff4757; }
@@ -165,7 +166,7 @@
     const danhSachChap = [
       {
         soChap: 1,
-        tap: "tập 1",
+        tap: "Tập 1",
         ten: "Chương 1: Kẻ ăn lời nói dối",
         tomTat: "Tóm tắt chap 1: Baku Madarame gặp gỡ Kaji Takaomi, một thanh niên đang sa cơ lỡ vận vì nợ nần cờ bạc. Baku quyết định giúp Kaji bằng cách tham gia vào một trò chơi lừa đảo tại sòng bạc ngầm để lật tẩy tên trùm tại đây, mở đầu cho chuỗi hành trình điên rồ sau này.",
         fileAnh: "data/usogui/chap-1.js"
@@ -220,7 +221,7 @@
       },
       {
         soChap: 10,
-        tap: "tập 2",
+        tap: "Tập 2",
         ten: "Chương 10: Bữa tiệc của những tiếng thét",
         tomTat: "Tóm tắt chap 10: Bị săn đuổi gắt gao giữa các dãy hành lang, Kaji hoảng loạn vô tình làm rơi khẩu súng Beretta duy nhất vào tay một tên lính tuần tra của Kokonoe, đẩy cả hai vào tình thế ngàn cân treo sợi tóc; thế nhưng, Baku đã lập tức biến sự sơ hở đó thành một cái bẫy hoàn hảo, mưu trí bọc hậu xuất hiện ngay sau lưng gã truy đuổi, chĩa thẳng họng súng vào đầu hắn và ngạo nghễ dùng bộ đàm để chế giễu sự tự phụ của lão già tài phiệt.",
         fileAnh: "data/usogui/chap-10.js"
@@ -309,12 +310,18 @@ danhSachChap.forEach((chap, index) => {
     vachTap.textContent = chap.tap;
     listEl.appendChild(vachTap);
   }
+const btn = document.createElement("button");
+btn.type = "button";
+btn.className = "item-chap";
 
-  const btn = document.createElement("button");
-  btn.className = "item-chap";
-  btn.innerHTML = `<span>${chap.ten}</span><span style="color:#ff4757;font-size:13px;">Đọc →</span>`;
-  btn.onclick = () => moChap(index, true);
-  listEl.appendChild(btn);
+const spanTen = document.createElement("span");
+spanTen.className = "ten-chap";
+spanTen.textContent = chap.ten;
+
+btn.appendChild(spanTen);
+btn.onclick = () => moChap(index, true);
+listEl.appendChild(btn);
+    
 });
 
     function capNhatNutDieuHuong(index) {
