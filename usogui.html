@@ -86,23 +86,28 @@
     .dieu-huong-sticky.an-di {
       transform: translateY(-100%);
     }
-    .phan-tap {
-  display: inline-block;
+.phan-tap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   align-self: flex-start;
-  max-width: 160px;
+  width: 100%;
+  max-width: 260px;
   margin: 14px 0 4px;
-  padding: 4px 10px;
-  border-radius: 4px;
-  background-color: #ffffff;
-  color: #121212;
+  color: #ffffff;
   font-size: 12px;
   font-weight: bold;
   line-height: 1.35;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  overflow-wrap: anywhere;
-  word-break: break-word;
-    }
+}
+.phan-tap::before,
+.phan-tap::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.55);
+}
 
   </style>
 </head>
