@@ -87,6 +87,28 @@
     .dieu-huong-sticky.an-di {
       transform: translateY(-100%);
     }
+    .phan-tap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  width: 100%;
+  max-width: 260px;
+  margin: 14px 0 4px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 1.35;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.phan-tap::before,
+.phan-tap::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.55);
+}
   
   </style>
 </head>
@@ -144,6 +166,7 @@
     const danhSachChap = [
       {
         soChap: 1,
+        tap: "Tập 1",
         ten: "Chương 1: Ngày 25 tháng 9 năm 1890",
         tomTat: "Tóm tắt chap 1: Steel Ball Run mở đầu bằng câu chuyện của Sandman, một thanh niên người da mộc đang bị bộ tộc truy đuổi vì dám đọc sách của 'người da trắng' nhằm tìm cách cứu lấy vùng đất của tổ tiên, sau đó bối cảnh chuyển dịch đến San Diego vào năm 1890 khi nhà tổ chức Steven Steel mở cuộc họp báo chấn động công bố siêu giải đua ngựa xuyên lục địa với tiền thưởng 50 triệu USD, thu hút vô số quái kiệt tụ hội, và kết thúc bằng màn xuất hiện đầy ấn tượng của thiên tài người Ý Gyro Zeppeli khi anh phô diễn sức mạnh xoay tròn kỳ lạ từ vũ khí Bi Thép để trừng trị một kẻ móc túi.",
         fileAnh: "data/sbr/chap-1.js"
@@ -174,6 +197,7 @@
       },
       {
         soChap: 6,
+        tap: "Tập 2",
         ten: "Chương 6: Dòng sông cạn - Diego Brando",
         tomTat: "Tóm tắt chap 6: Cuộc đua Chặng 1 bước vào khu vực lòng sông khô cạn đầy thử thách, chứng kiến màn phô diễn kỹ năng cưỡi ngựa thiên tài của Diego Brando khi gã liên tục đọc hướng gió, vượt mặt bộ đôi Gyro Zeppeli và Johnny Joestar để tàn nhẫn bứt phá vươn lên dẫn đầu đoàn đua.",
         fileAnh: "data/sbr/chap-6.js"
@@ -210,6 +234,7 @@
       },
       {
         soChap: 12,
+        tap: "Tập 3",
         ten: "Chương 12: Chiến Thắng bị từ chối",
         tomTat: "Tóm tắt chap 12: Sau khi bị tước chiến thắng chặng một đầy cay đắng xuống hạng 21, Gyro đã dùng lực xoay phá nát bữa tiệc sâm-panh của ban tổ chức để dằn mặt. Johnny nhặt được chiếc nút chai đang xoay tít trên tay và được Gyro truyền dạy bài học Xoay thứ hai (Spin Lesson 2) về việc đánh thức các mô cơ. Học theo Gyro, Johnny lần đầu tiên vô thức kích hoạt được lực xoay nhẹ, giúp anh mượn lực nhảy lên lưng ngựa Slow Dancer thành công. Trong lúc hai người chuẩn bị đồng hành sang chặng hai thì ở bên kia cho ta thấy vợ chồng ngài Steven Steel và cảnh sát kinh hoàng phát hiện ra hiện trường đẫm máu của ba thí sinh bị sát hại dã man và mổ bụng từ bên trong.",
         fileAnh: "data/sbr/chap-12.js"
@@ -244,14 +269,24 @@
     document.getElementById("tom-tat-truyen").innerText = "Tóm tắt: " + thongTinTruyen.tomTat;
 
     let chapHienTai = 0;
-    const listEl = document.getElementById("list-chap");
-    danhSachChap.forEach((chap, index) => {
-      const btn = document.createElement("button");
-      btn.className = "item-chap";
-      btn.innerHTML = `<span>${chap.ten}</span><span style="color:#ff4757;font-size:13px;">Đọc →</span>`;
-      btn.onclick = () => moChap(index, true);
-      listEl.appendChild(btn);
-    });
+let tapHienTai = null;
+const listEl = document.getElementById("list-chap");
+
+danhSachChap.forEach((chap, index) => {
+  if (chap.tap && chap.tap !== tapHienTai) {
+    tapHienTai = chap.tap;
+    const vachTap = document.createElement("div");
+    vachTap.className = "phan-tap";
+    vachTap.textContent = chap.tap;
+    listEl.appendChild(vachTap);
+  }
+
+  const btn = document.createElement("button");
+  btn.className = "item-chap";
+  btn.innerHTML = `<span>${chap.ten}</span><span style="color:#ff4757;font-size:13px;">Đọc →</span>`;
+  btn.onclick = () => moChap(index, true);
+  listEl.appendChild(btn);
+});
 
     function capNhatNutDieuHuong(index) {
       document.querySelectorAll(".btn-truoc").forEach(b => b.disabled = (index === 0));
