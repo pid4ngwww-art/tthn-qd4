@@ -213,17 +213,14 @@ const btn = document.createElement("button");
 btn.type = "button";
 btn.className = "item-chap";
 
-const spanDoc = document.createElement("span");
-spanDoc.className = "nhan-doc";
-spanDoc.textContent = "Đọc";
-
 const spanTen = document.createElement("span");
 spanTen.className = "ten-chap";
 spanTen.textContent = chap.ten;
 
-btn.append(spanDoc, spanTen);
+btn.appendChild(spanTen);
 btn.onclick = () => moChap(index, true);
 listEl.appendChild(btn);
+    
 });
 
     function capNhatNutDieuHuong(index) {
