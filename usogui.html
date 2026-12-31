@@ -83,10 +83,27 @@
       padding: 8px 0;
       transition: transform 0.25s ease;
     }
-
     .dieu-huong-sticky.an-di {
       transform: translateY(-100%);
     }
+    .phan-tap {
+  display: inline-block;
+  align-self: flex-start;
+  max-width: 160px;
+  margin: 14px 0 4px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background-color: #ffffff;
+  color: #121212;
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 1.35;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+    }
+
   </style>
 </head>
 <body>
@@ -143,6 +160,7 @@
     const danhSachChap = [
       {
         soChap: 1,
+        tap: "tập 1",
         ten: "Chương 1: Kẻ ăn lời nói dối",
         tomTat: "Tóm tắt chap 1: Baku Madarame gặp gỡ Kaji Takaomi, một thanh niên đang sa cơ lỡ vận vì nợ nần cờ bạc. Baku quyết định giúp Kaji bằng cách tham gia vào một trò chơi lừa đảo tại sòng bạc ngầm để lật tẩy tên trùm tại đây, mở đầu cho chuỗi hành trình điên rồ sau này.",
         fileAnh: "data/usogui/chap-1.js"
@@ -197,6 +215,7 @@
       },
       {
         soChap: 10,
+        tap: "tập 2",
         ten: "Chương 10: Bữa tiệc của những tiếng thét",
         tomTat: "Tóm tắt chap 10: Bị săn đuổi gắt gao giữa các dãy hành lang, Kaji hoảng loạn vô tình làm rơi khẩu súng Beretta duy nhất vào tay một tên lính tuần tra của Kokonoe, đẩy cả hai vào tình thế ngàn cân treo sợi tóc; thế nhưng, Baku đã lập tức biến sự sơ hở đó thành một cái bẫy hoàn hảo, mưu trí bọc hậu xuất hiện ngay sau lưng gã truy đuổi, chĩa thẳng họng súng vào đầu hắn và ngạo nghễ dùng bộ đàm để chế giễu sự tự phụ của lão già tài phiệt.",
         fileAnh: "data/usogui/chap-10.js"
@@ -274,14 +293,24 @@
     document.getElementById("tom-tat-truyen").innerText = "Tóm tắt: " + thongTinTruyen.tomTat;
 
     let chapHienTai = 0;
-    const listEl = document.getElementById("list-chap");
-    danhSachChap.forEach((chap, index) => {
-      const btn = document.createElement("button");
-      btn.className = "item-chap";
-      btn.innerHTML = `<span>${chap.ten}</span><span style="color:#ff4757;font-size:13px;">Đọc →</span>`;
-      btn.onclick = () => moChap(index, true);
-      listEl.appendChild(btn);
-    });
+let tapHienTai = null;
+const listEl = document.getElementById("list-chap");
+
+danhSachChap.forEach((chap, index) => {
+  if (chap.tap && chap.tap !== tapHienTai) {
+    tapHienTai = chap.tap;
+    const vachTap = document.createElement("div");
+    vachTap.className = "phan-tap";
+    vachTap.textContent = chap.tap;
+    listEl.appendChild(vachTap);
+  }
+
+  const btn = document.createElement("button");
+  btn.className = "item-chap";
+  btn.innerHTML = `<span>${chap.ten}</span><span style="color:#ff4757;font-size:13px;">Đọc →</span>`;
+  btn.onclick = () => moChap(index, true);
+  listEl.appendChild(btn);
+});
 
     function capNhatNutDieuHuong(index) {
       document.querySelectorAll(".btn-truoc").forEach(b => b.disabled = (index === 0));
