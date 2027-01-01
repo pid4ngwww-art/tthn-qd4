@@ -1,18 +1,9 @@
 # TTHN - QD4
-
 ![Banner](https://files.catbox.moe/tzx1b6.jpg)
 
-Nền tảng Web & PWA đọc Manga comics Seinen / Psychological Vietsub.
-Được chế tác hoàn toàn bởi một nhà phát triển độc lập, loại bỏ mọi sự phiền nhiễu từ quảng cáo. Giao diện tối giản tuyệt đối cùng khả năng tối ưu đa nền tảng mang lại cảm giác lật trang mượt mà trên cả điện thoại lẫn máy tính.
+Chúc bạn có những giây phút thưởng thức trọn vẹn những kiệt tác Seinen & Dark Manga đầy chiều sâu triết lý và giàu ý nghĩa!
 
-🔗 **Truy cập trang web:** https://docnhattthn.dang-dmxph2025y.workers.dev/
+Đây là một ứng dụng đọc truyện trên nền tảng Web & PWA không chính thức, được phát triển và thực hiện bản dịch hoàn toàn bởi duy nhất một cá nhân vì đam mê thuần túy. Ngoài thay đổi duy nhất là chuyển ngữ sang tiếng Việt, tôi cam đoan không cắt xén, chỉnh sửa hay làm sai lệch bất kỳ chi tiết nào trong tất cả tác phẩm tại đây, nhằm tôn trọng nguyên tác và mang đến trải nghiệm đọc tối giản, trọn vẹn nhất.
 
-## Tính năng chính
-* Giao diện tối giản, tập trung vào trải nghiệm đọc.
-* Không quảng cáo.
-* Hỗ trợ PWA (cài đặt trực tiếp ra màn hình chính điện thoại như ứng dụng).
-* Kho truyện chọn lọc, cập nhật liên tục.
+Mọi tác phẩm xuất hiện trên trang web đều thuộc bản quyền của các tác giả, nhà xuất bản và đơn vị nắm giữ bản quyền hợp pháp tương ứng. Trang web này hoạt động phi lợi nhuận, không chính thức và chỉ phục vụ mục đích tham khảo, thưởng thức cá nhân. Mọi quyền đối với nội dung truyện đều thuộc về chủ sở hữu gốc — hãy luôn ủng hộ các ấn phẩm phát hành chính thức khi có điều kiện.
 
-## Cách cài đặt lên màn hình chính (PWA)
-* **Android (Chrome):** Mở web -> Bấm biểu tượng **⋮** -> Chọn **Cài đặt và tạo lối tắt** và ấn vào **cài đặt**
-* **iOS (Safari):** Mở web -> Bấm biểu tượng **Chia sẻ** -> Chọn **Thêm vào MH chính**.
