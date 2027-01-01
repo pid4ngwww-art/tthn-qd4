@@ -5,7 +5,7 @@
 Nền tảng Web & PWA đọc Manga comics Seinen / Psychological Vietsub.
 Được chế tác hoàn toàn bởi một nhà phát triển độc lập, loại bỏ mọi sự phiền nhiễu từ quảng cáo. Giao diện tối giản tuyệt đối cùng khả năng tối ưu đa nền tảng mang lại cảm giác lật trang mượt mà trên cả điện thoại lẫn máy tính.
 
-🔗 **Truy cập trang web:** https://pid4ngwww-art.github.io/tthn-qd4/
+🔗 **Truy cập trang web:** https://docnhattthn.dang-dmxph2025y.workers.dev/
 
 ## Tính năng chính
 * Giao diện tối giản, tập trung vào trải nghiệm đọc.
