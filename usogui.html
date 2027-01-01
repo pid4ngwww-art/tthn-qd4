@@ -12,15 +12,15 @@
     header { background-color: #1f1f1f; padding: 15px; text-align: center; font-size: 20px; font-weight: bold; }
     header a { color: #ff4757; text-decoration: none; }
     .container { padding: 15px; max-width: 650px; margin: 0 auto; }
-    .thong-tin { display: flex; gap: 15px; margin-bottom: 20px; background-color: #1f1f1f; padding: 15px; border-radius: 8px; border: 1px solid #333; align-items: flex-start; }
-    .cot-bia { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100px; flex-shrink: 0; }
+    .thong-tin { display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 20px; background-color: #1f1f1f; padding: 15px; border-radius: 8px; border: 1px solid #333; align-items: flex-start; }
+    .cot-bia { display: flex; flex-direction: column; align-items: center; width: 100px; flex-shrink: 0; }
     .bia-chinh { width: 100px; height: 140px; object-fit: cover; border-radius: 6px; display: block; }
-    .nhom-credit-avt { display: flex; flex-direction: column; gap: 6px; width: 100%; }
-    .credit-item { display: flex; align-items: center; gap: 6px; background: #262626; border: 1px solid #383838; border-radius: 6px; padding: 4px; box-sizing: border-box; }
-    .credit-avt { width: 34px; height: 34px; border-radius: 6px; object-fit: cover; flex-shrink: 0; border: 1px solid #444; display: block; }
-    .credit-chu { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
-    .credit-ten { font-size: 10px; font-weight: bold; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .credit-moc { font-size: 9px; color: #b2bec3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nhom-credit-avt { display: flex; flex-direction: row; align-items: center; gap: 8px; width: 100%; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .nhom-credit-avt::-webkit-scrollbar { display: none; }
+    .credit-item { display: flex; align-items: center; gap: 6px; background: #262626; border: 1px solid #383838; border-radius: 6px; padding: 4px 8px; height: 38px; box-sizing: border-box; flex-shrink: 0; }
+    .credit-avt { width: 28px; height: 28px; border-radius: 6px; object-fit: cover; flex-shrink: 0; border: 1px solid #444; display: block; }
+    .credit-chu { display: flex; align-items: center; min-width: 0; line-height: 1.15; }
+    .credit-ten { font-size: 11px; font-weight: bold; color: #fff; white-space: nowrap; }
     .chi-tiet { flex: 1; min-width: 0; }
     .chi-tiet h1 { margin: 0 0 8px 0; font-size: 18px; color: #ff4757; }
     .chi-tiet p { margin: 4px 0; font-size: 13px; color: #ccc; line-height: 1.5; }
@@ -57,10 +57,21 @@
     <!-- PHẦN 1: THÔNG TIN & DANH SÁCH CHAP -->
     <div id="man-hinh-muc-luc">
       <div class="thong-tin">
-     <div class="cot-bia">
-  <img id="bia-truyen" class="bia-chinh" src="" alt="Usogui Vietsub">
+  <div class="cot-bia">
+    <img id="bia-truyen" class="bia-chinh" src="" alt="Usogui Vietsub">
+  </div>
+  <div class="chi-tiet">
+    <h1 id="ten-truyen">...</h1>
+    <p><strong>Tác giả:</strong> <span id="tac-gia">...</span></p>
+    <p><strong>Thể loại:</strong> <span id="the-loai">...</span></p>
+    <p style="font-size: 12px; line-height: 1.5; color: #b2bec3;">
+      <strong>Dịch / Proof / Clean-Redraw / Typeset:</strong> Team Beautiful-Life và Đờ mờ Team đảm nhận tập 1-2 | QD4 từ tập 3 tiếp tục
+    </p>
+    <p><strong>Trạng thái:</strong> Đang dịch (Vietsub)</p>
+    <p class="tom-tat-bo" id="tom-tat-truyen"></p>
+  </div>
   <div id="nhom-credit-avt" class="nhom-credit-avt"></div>
-     </div>
+</div>
         <div class="chi-tiet">
           <h1 id="ten-truyen">...</h1>
           <p><strong>Tác giả:</strong> <span id="tac-gia">...</span></p>
@@ -103,7 +114,7 @@
       tomTat: "Câu chuyện xoay quanh Baku Madarame, một thiên tài cờ bạc được biết đến với biệt danh 'Usogui' (Kẻ ăn lời nói dối). Baku dấn thân vào những canh bạc đỉnh cao, nơi người chơi phải cược cả mạng sống của mình để đối đầu với Kakerou - một tổ chức trọng tài ngầm kiểm soát thế giới cờ bạc."
     };
     const nguoiThucHien = [
-  { anh: "https://files.catbox.moe/ibelmn.jpg", ten: "Team Beautiful-Life", },
+  { anh: "https://files.catbox.moe/ibelmn.jpg", ten: "Team BLife", },
   { anh: "https://files.catbox.moe/57noz9.jpg", ten: "Team Dm", },
   { anh: "https://files.catbox.moe/dc8vr9.jpg", ten: "QD4", }
 ];
@@ -112,7 +123,7 @@ const creditWrap = document.getElementById("nhom-credit-avt");
 nguoiThucHien.forEach((nguoi) => {
   const item = document.createElement("div");
   item.className = "credit-item";
-  item.title = `${nguoi.ten} (${nguoi.moc})`;
+  item.title = nguoi.ten;
 
   const img = document.createElement("img");
   img.className = "credit-avt";
@@ -124,13 +135,9 @@ nguoiThucHien.forEach((nguoi) => {
 
   const ten = document.createElement("span");
   ten.className = "credit-ten";
-  ten.textContent = nguoi.ten;
+  ten.textContent = nguoi.goiNho || nguoi.ten;
 
-  const moc = document.createElement("span");
-  moc.className = "credit-moc";
-  moc.textContent = nguoi.moc;
-
-  chu.append(ten, moc);
+  chu.append(ten);
   item.append(img, chu);
   creditWrap.appendChild(item);
 });
