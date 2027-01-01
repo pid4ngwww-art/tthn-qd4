@@ -17,5 +17,6 @@ window.DU_LIEU_ANH_CHAP[20] = [
 "https://files.catbox.moe/j2hwq7.jpg",
 "https://files.catbox.moe/5506yq.jpg",
 "https://files.catbox.moe/igcm95.jpg",
-"https://files.catbox.moe/unyobd.jpg"
+"https://files.catbox.moe/unyobd.jpg",
+ "https://files.catbox.moe/me9e3v.jpg"
 ];
