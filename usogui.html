@@ -12,8 +12,16 @@
     header { background-color: #1f1f1f; padding: 15px; text-align: center; font-size: 20px; font-weight: bold; }
     header a { color: #ff4757; text-decoration: none; }
     .container { padding: 15px; max-width: 650px; margin: 0 auto; }
-    .thong-tin { display: flex; gap: 15px; margin-bottom: 20px; background-color: #1f1f1f; padding: 15px; border-radius: 8px; border: 1px solid #333; }
-    .thong-tin img { width: 100px; height: 140px; object-fit: cover; border-radius: 6px; flex-shrink: 0; }
+    .thong-tin { display: flex; gap: 15px; margin-bottom: 20px; background-color: #1f1f1f; padding: 15px; border-radius: 8px; border: 1px solid #333; align-items: flex-start; }
+    .cot-bia { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100px; flex-shrink: 0; }
+    .bia-chinh { width: 100px; height: 140px; object-fit: cover; border-radius: 6px; display: block; }
+    .nhom-credit-avt { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+    .credit-item { display: flex; align-items: center; gap: 6px; background: #262626; border: 1px solid #383838; border-radius: 6px; padding: 4px; box-sizing: border-box; }
+    .credit-avt { width: 34px; height: 34px; border-radius: 6px; object-fit: cover; flex-shrink: 0; border: 1px solid #444; display: block; }
+    .credit-chu { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
+    .credit-ten { font-size: 10px; font-weight: bold; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .credit-moc { font-size: 9px; color: #b2bec3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .chi-tiet { flex: 1; min-width: 0; }
     .chi-tiet h1 { margin: 0 0 8px 0; font-size: 18px; color: #ff4757; }
     .chi-tiet p { margin: 4px 0; font-size: 13px; color: #ccc; line-height: 1.5; }
     .tom-tat-bo { font-size: 12px; color: #b2bec3; margin-top: 8px; border-top: 1px dashed #444; padding-top: 6px; }
@@ -49,7 +57,10 @@
     <!-- PHẦN 1: THÔNG TIN & DANH SÁCH CHAP -->
     <div id="man-hinh-muc-luc">
       <div class="thong-tin">
-        <img id="bia-truyen" src="" alt="Usogui Vietsub">
+     <div class="cot-bia">
+  <img id="bia-truyen" class="bia-chinh" src="" alt="Usogui Vietsub">
+  <div id="nhom-credit-avt" class="nhom-credit-avt"></div>
+     </div>
         <div class="chi-tiet">
           <h1 id="ten-truyen">...</h1>
           <p><strong>Tác giả:</strong> <span id="tac-gia">...</span></p>
@@ -91,7 +102,38 @@
       bia: "https://files.catbox.moe/pudq7d.jpg",
       tomTat: "Câu chuyện xoay quanh Baku Madarame, một thiên tài cờ bạc được biết đến với biệt danh 'Usogui' (Kẻ ăn lời nói dối). Baku dấn thân vào những canh bạc đỉnh cao, nơi người chơi phải cược cả mạng sống của mình để đối đầu với Kakerou - một tổ chức trọng tài ngầm kiểm soát thế giới cờ bạc."
     };
+    const nguoiThucHien = [
+  { anh: "https://files.catbox.moe/ibelmn.jpg", ten: "Team Beautiful-Life", },
+  { anh: "https://files.catbox.moe/57noz9.jpg", ten: "Team Dm", },
+  { anh: "https://files.catbox.moe/dc8vr9.jpg", ten: "QD4", }
+];
 
+const creditWrap = document.getElementById("nhom-credit-avt");
+nguoiThucHien.forEach((nguoi) => {
+  const item = document.createElement("div");
+  item.className = "credit-item";
+  item.title = `${nguoi.ten} (${nguoi.moc})`;
+
+  const img = document.createElement("img");
+  img.className = "credit-avt";
+  img.src = nguoi.anh;
+  img.alt = nguoi.ten;
+
+  const chu = document.createElement("div");
+  chu.className = "credit-chu";
+
+  const ten = document.createElement("span");
+  ten.className = "credit-ten";
+  ten.textContent = nguoi.ten;
+
+  const moc = document.createElement("span");
+  moc.className = "credit-moc";
+  moc.textContent = nguoi.moc;
+
+  chu.append(ten, moc);
+  item.append(img, chu);
+  creditWrap.appendChild(item);
+});
     // Danh sách chương gọn nhẹ: chỉ giữ tên, tóm tắt và đường dẫn file ảnh riêng từng chap
     const danhSachChap = [
       {
